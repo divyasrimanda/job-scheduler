@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    container_name: job-api
+    ports:
+      - "5002:5000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+
+  worker:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    container_name: job-worker
+    command: npm run worker
+    env_file:
+      - .env
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
